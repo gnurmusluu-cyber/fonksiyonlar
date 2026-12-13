@@ -1,0 +1,473 @@
+/* ==========================================================================
+   FONKSİYON FABRİKASI — Fonksiyon Makinesi Animasyonları & Görsel Efektler
+   ========================================================================== */
+
+.machine-stage {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.72) 72%);
+  border: 3px solid rgba(56, 189, 248, 0.35);
+  border-radius: 26px;
+  padding: 10px 12px 6px;
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+}
+
+.machine-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* ==================== TAŞIYICI BANT HAREKETİ ==================== */
+@keyframes beltScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(24px); }
+}
+
+.belt-moving-strip {
+  animation: beltScroll 0.85s linear infinite;
+}
+
+.machine-stage.state-turbo .belt-moving-strip {
+  animation-duration: 0.38s;
+}
+
+/* ==================== DÖNEN DİŞLİLER ==================== */
+@keyframes spinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.gear-cw .gear-spin-target {
+  animation: spinCW 7.5s linear infinite;
+}
+
+.gear-ccw .gear-spin-target {
+  animation: spinCCW 5.5s linear infinite;
+}
+
+.gear-cw-fast .gear-spin-target {
+  animation: spinCW 4.8s linear infinite;
+}
+
+/* Doğru cevapta dişliler hızla döner! */
+.machine-stage.state-correct .gear-cw .gear-spin-target,
+.machine-stage.state-correct .gear-cw-fast .gear-spin-target {
+  animation: spinCW 0.65s linear infinite;
+}
+.machine-stage.state-correct .gear-ccw .gear-spin-target {
+  animation: spinCCW 0.55s linear infinite;
+}
+
+/* Turbo Üretim Modu (Kombo >= 3) */
+.machine-stage.state-turbo {
+  border-color: #f97316;
+  background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.25), rgba(15, 23, 42, 0.82) 72%);
+  box-shadow:
+    0 0 32px rgba(249, 115, 22, 0.45),
+    0 18px 42px rgba(15, 23, 42, 0.45);
+}
+
+.machine-stage.state-turbo-max {
+  border-color: #facc15;
+  box-shadow:
+    0 0 42px rgba(250, 204, 21, 0.58),
+    0 18px 42px rgba(15, 23, 42, 0.48);
+}
+
+.machine-stage.state-turbo .gear-cw .gear-spin-target {
+  animation-duration: 1.9s;
+}
+.machine-stage.state-turbo .gear-ccw .gear-spin-target {
+  animation-duration: 1.5s;
+}
+.machine-stage.state-turbo .gear-cw-fast .gear-spin-target {
+  animation-duration: 1.3s;
+}
+
+/* Turbo Alevleri */
+.turbo-flames {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.machine-stage.state-turbo .turbo-flames {
+  opacity: 1;
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.92; }
+  50% { transform: scaleY(1.18) translateY(-4px); opacity: 1; }
+}
+
+.machine-stage.state-turbo .turbo-flames .flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 0.32s ease-in-out infinite;
+}
+
+.turbo-banner {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.5);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.9);
+  pointer-events: none;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.machine-stage.state-turbo .turbo-banner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.machine-stage.state-turbo-max .turbo-banner {
+  background: linear-gradient(135deg, #f59e0b, #ea580c, #dc2626);
+}
+
+/* ==================== GİRDİ (PARAMETRE) HUNİYE DÜŞÜŞ ANİMASYONU ==================== */
+.input-capsule {
+  opacity: 0;
+  transform: translate(62px, 84px);
+}
+
+@keyframes paramDropToFunnel {
+  0% {
+    opacity: 0;
+    transform: translate(42px, 84px) scale(0.85);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(78px, 84px) scale(1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(206px, 84px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(268px, 50px) scale(1.04);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(280px, 95px) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(280px, 128px) scale(0.5);
+  }
+}
+
+.input-capsule.anim-drop {
+  animation: paramDropToFunnel 1.15s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+/* ==================== DOĞRU CEVAP: PARLAYAN KAPSÜL + BUHAR + SEPET ==================== */
+.machine-stage.state-correct {
+  border-color: #10b981;
+  box-shadow:
+    0 0 36px rgba(16, 185, 129, 0.48),
+    0 18px 42px rgba(15, 23, 42, 0.42);
+}
+
+@keyframes ejectGoodCapsule {
+  0% {
+    opacity: 0;
+    transform: translate(585px, 204px) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(652px, 212px) scale(1.08);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(652px, 246px) scale(1.04);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(652px, 272px) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(652px, 286px) scale(0.65);
+  }
+}
+
+.output-capsule-good.anim-eject-good {
+  animation: ejectGoodCapsule 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+  30% { opacity: 0.9; transform: translateY(-8px) scale(1); }
+  100% { opacity: 0; transform: translateY(-42px) scale(1.55); }
+}
+
+.steam-puffs.anim-steam .p1 { animation: steamRise 0.9s ease-out 0s forwards; }
+.steam-puffs.anim-steam .p2 { animation: steamRise 1.0s ease-out 0.12s forwards; }
+.steam-puffs.anim-steam .p3 { animation: steamRise 0.85s ease-out 0.2s forwards; }
+
+@keyframes basketBounce {
+  0%, 100% { transform: translate(652px, 268px) scale(1); }
+  35% { transform: translate(652px, 274px) scale(1.12, 0.88); }
+  70% { transform: translate(652px, 263px) scale(0.96, 1.05); }
+}
+
+.basket-group.anim-bounce {
+  animation: basketBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==================== YANLIŞ CEVAP: TİTREME + KIVILCIM + DUMANLI KUTU ==================== */
+@keyframes machineShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translate(-8px, 2px) rotate(-1.2deg); }
+  30% { transform: translate(8px, -2px) rotate(1.2deg); }
+  45% { transform: translate(-7px, 2px) rotate(-1deg); }
+  60% { transform: translate(6px, -1px) rotate(0.8deg); }
+  75% { transform: translate(-4px, 1px); }
+}
+
+.machine-stage.state-wrong {
+  border-color: #ef4444;
+  box-shadow:
+    0 0 38px rgba(239, 68, 68, 0.52),
+    0 18px 42px rgba(15, 23, 42, 0.45);
+}
+
+.machine-stage.state-wrong .machine-body-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: machineShake 0.55s ease-in-out;
+}
+
+@keyframes sparkFlash {
+  0%, 100% { opacity: 0; }
+  15%, 45%, 75% { opacity: 1; }
+  30%, 60% { opacity: 0.2; }
+}
+
+.machine-stage.state-wrong .sparks-group {
+  animation: sparkFlash 0.65s linear 2;
+}
+
+@keyframes ejectBadBox {
+  0% {
+    opacity: 0;
+    transform: translate(635px, 210px) rotate(0deg) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(652px, 226px) rotate(-12deg) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(652px, 276px) rotate(18deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(662px, 315px) rotate(32deg) scale(0.85);
+  }
+}
+
+.output-capsule-bad.anim-eject-bad {
+  animation: ejectBadBox 0.95s ease-in forwards;
+}
+
+/* ==================== SİGORTA KALKANI (FUSE SHIELD) ==================== */
+.shield-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  border: 4px solid #38bdf8;
+  box-shadow: inset 0 0 38px rgba(56, 189, 248, 0.42), 0 0 26px rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+.machine-stage.state-shield .shield-overlay {
+  opacity: 1;
+  animation: shieldPulse 1.5s ease-in-out infinite;
+}
+
+.machine-stage.state-shield-hit .shield-overlay {
+  opacity: 1;
+  border-color: #7dd3fc;
+  box-shadow: inset 0 0 70px rgba(125, 211, 252, 0.8);
+}
+
+@keyframes shieldPulse {
+  0%, 100% { box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.35), 0 0 18px rgba(56, 189, 248, 0.4); }
+  50% { box-shadow: inset 0 0 46px rgba(56, 189, 248, 0.55), 0 0 32px rgba(56, 189, 248, 0.65); }
+}
+
+.shield-pill {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+}
+
+/* ==================== SAHNEDEKİ ÖĞRENCİ ROBOTU ==================== */
+.stage-robot-holder {
+  position: absolute;
+  right: 1.5%;
+  bottom: 6%;
+  width: 9.5%;
+  min-width: 50px;
+  max-width: 78px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stage-robot-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.45));
+  transition: transform 0.25s ease;
+}
+
+.stage-robot-svg.mood-happy,
+.stage-robot-svg.mood-turbo {
+  animation: robotCheer 0.55s ease-in-out infinite alternate;
+}
+
+.stage-robot-svg.mood-shocked {
+  animation: machineShake 0.45s ease-in-out;
+}
+
+@keyframes robotCheer {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-7px) rotate(3deg); }
+}
+
+/* ==================== KAYAN PUAN POPUP ==================== */
+.floating-score-popup {
+  position: absolute;
+  right: 14%;
+  top: 38%;
+  z-index: 12;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px) scale(0.75);
+}
+
+.floating-score-popup.show {
+  animation: floatScoreUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.floating-score-popup.variant-good {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5);
+}
+
+.floating-score-popup.variant-turbo {
+  background: linear-gradient(135deg, #f97316, #eab308);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.6);
+}
+
+.floating-score-popup.variant-shield {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.55);
+}
+
+.floating-score-popup.variant-bad {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes floatScoreUp {
+  0% { opacity: 0; transform: translateY(18px) scale(0.7); }
+  20% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+  80% { opacity: 1; transform: translateY(-28px) scale(1); }
+  100% { opacity: 0; transform: translateY(-48px) scale(0.92); }
+}
+
+/* ==================== X-RAY TARAYICI EFEKTİ ==================== */
+.options-grid {
+  position: relative;
+}
+
+.options-grid.xray-scanning::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.45), transparent);
+  pointer-events: none;
+  animation: xraySweep 0.6s ease-out forwards;
+}
+
+@keyframes xraySweep {
+  from { transform: translateX(-100%); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.option-box.xray-eliminated {
+  opacity: 0.25 !important;
+  filter: grayscale(0.9);
+  text-decoration: line-through;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+/* ==================== ZAFER KONFETİSİ ==================== */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 90;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 11px;
+  height: 16px;
+  border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}

@@ -1,0 +1,1709 @@
+/* ==========================================================================
+   FONKSİYON FABRİKASI: SİHİRLİ MAKİNELER YARIŞI — Ana Tasarım Sistemi
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0b1936;
+  --bg-mid: #132c59;
+  --surface: rgba(255, 255, 255, 0.96);
+  --surface-dark: rgba(15, 23, 42, 0.86);
+  --surface-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #f8fafc;
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --accent-amber: #f59e0b;
+  --accent-green: #10b981;
+  --accent-pink: #ec4899;
+  --accent-violet: #8b5cf6;
+  --accent-red: #ef4444;
+  --radius-lg: 22px;
+  --radius-md: 15px;
+  --radius-sm: 11px;
+  --shadow-lg: 0 18px 42px rgba(8, 18, 42, 0.34);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.18), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.16), transparent 42%),
+    linear-gradient(155deg, #0b1d3d 0%, #15346b 48%, #0e2249 100%);
+  background-attachment: fixed;
+}
+
+/* Blueprint Fabrika Izgara Dokusu */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== ÜST NAVİGASYON BAR ==================== */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(11, 25, 54, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(56, 189, 248, 0.28);
+  color: var(--text-light);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.45);
+}
+
+.brand-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.74rem;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.header-pill .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.header-pill.cloud-live {
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #a7f3d0;
+}
+.header-pill.cloud-live .dot {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.header-pill.cloud-preview {
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fde68a;
+}
+.header-pill.cloud-preview .dot {
+  background: #f59e0b;
+}
+
+.btn-header {
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(30, 58, 138, 0.65);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-header:hover {
+  background: rgba(56, 189, 248, 0.35);
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.btn-header.muted {
+  background: rgba(100, 116, 139, 0.45);
+  color: #cbd5e1;
+}
+
+/* ==================== ANA KONTEYNER & GÖRÜNÜMLER ==================== */
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 42px;
+}
+
+.app-view {
+  display: none;
+  animation: fadeInView 0.32s ease;
+}
+
+.app-view.active {
+  display: block;
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== LOBİ & AVATAR STÜDYOSU ==================== */
+.lobby-hero {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.lobby-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(236, 72, 153, 0.26));
+  border: 1.5px solid rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.lobby-hero h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(14, 165, 233, 0.45);
+  margin-bottom: 6px;
+}
+
+.lobby-hero p {
+  margin: 0 auto;
+  max-width: 680px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card-panel {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-lg);
+  border: 3px solid rgba(255, 255, 255, 0.7);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 1.25rem;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+.text-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+}
+
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.branch-btn {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 2.5px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.branch-btn:hover {
+  border-color: #38bdf8;
+  background: #e0f2fe;
+}
+
+.branch-btn.selected {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.branch-custom-toggle {
+  grid-column: span 2;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 0.88rem;
+  font-weight: 800;
+  min-height: 20px;
+  margin-bottom: 8px;
+}
+
+.btn-primary-cta {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 6px 0 #047857, 0 12px 24px rgba(16, 185, 129, 0.38);
+  color: #ffffff;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-primary-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #047857, 0 16px 28px rgba(16, 185, 129, 0.44);
+}
+
+.btn-primary-cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #047857;
+}
+
+.btn-secondary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #0ea5e9;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.rules-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.rule-chip {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.rule-chip strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+/* Avatar Stüdyosu */
+.avatar-stage-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 45%, #e0f2fe 0%, #bfdbfe 60%, #dbeafe 100%);
+  border: 2.5px solid #93c5fd;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.lobby-robot-svg {
+  animation: robotBob 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.22));
+}
+
+@keyframes robotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.btn-random-small {
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-random-small:hover {
+  border-color: #8b5cf6;
+  color: #6d28d9;
+}
+
+.swatch-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.swatch-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: #f1f5f9;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.swatch-btn .swatch-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.swatch-btn.selected {
+  border-color: #0f172a;
+  transform: scale(1.12);
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.part-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 11px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.part-btn:hover {
+  border-color: #38bdf8;
+}
+
+.part-btn.selected {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.2);
+}
+
+/* ==================== OYUN EKRANI (CANLI YARIŞ + HUD + MAKİNE + KUTULAR) ==================== */
+.race-bar-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.84);
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px;
+  padding: 10px 16px 8px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.race-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.race-bar-title {
+  color: #7dd3fc;
+}
+
+.race-badges-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-pill-dark {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.7);
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  color: #e0f2fe;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hud-pill-rank {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
+.live-race-track {
+  position: relative;
+  height: 52px;
+  margin: 4px 16px 0;
+}
+
+.race-track-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: visible;
+}
+
+.race-track-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #06b6d4, #10b981, #fbbf24);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.race-flag-start, .race-flag-finish {
+  position: absolute;
+  top: -8px;
+  font-size: 1.05rem;
+}
+.race-flag-start { left: -18px; }
+.race-flag-finish { right: -18px; }
+
+.race-racers-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.race-avatar-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.race-avatar-node .me-pointer {
+  background: #facc15;
+  color: #0f172a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-bottom: -3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.race-avatar-node .other-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: -2px;
+  white-space: nowrap;
+}
+
+.race-overtake-toast {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%) translateY(-8px);
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 25;
+}
+
+.race-overtake-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* HUD Şeridi */
+.game-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hud-metric {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.hud-metric span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.hud-metric strong {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.18rem;
+  color: #0f172a;
+}
+
+.batteries-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.battery-icon {
+  font-size: 1.35rem;
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.battery-icon.empty {
+  opacity: 0.22;
+  filter: grayscale(1);
+  transform: scale(0.84);
+}
+
+.combo-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.combo-x1 { background: #e2e8f0; color: #334155; }
+.combo-x2 { background: linear-gradient(135deg, #f97316, #f59e0b); color: #ffffff; box-shadow: 0 3px 12px rgba(249, 115, 22, 0.4); }
+.combo-x3 { background: linear-gradient(135deg, #ec4899, #f97316); color: #ffffff; box-shadow: 0 3px 14px rgba(236, 72, 153, 0.45); }
+
+.speed-meter-wrap {
+  min-width: 130px;
+}
+
+.speed-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.speed-meter-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.speed-meter-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #10b981, #0ea5e9);
+  transition: width 0.12s linear;
+}
+
+/* Joker Butonları */
+.jokers-group {
+  display: flex;
+  gap: 8px;
+}
+
+.joker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 2px solid #0284c7;
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  color: #0c4a6e;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.joker-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(14, 165, 233, 0.35);
+}
+
+.joker-btn.armed {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  border-color: #7dd3fc;
+}
+
+.joker-btn.used, .joker-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+/* Soru & 4 Üretim Kutusu */
+.question-dock {
+  max-width: 860px;
+  margin: 12px auto 0;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 22px;
+  padding: 16px 20px 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.question-head-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.category-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.question-prompt-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  flex: 1;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 3px solid #cbd5e1;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  box-shadow: 0 4px 0 #cbd5e1;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.13s ease, border-color 0.15s ease, box-shadow 0.13s ease, background 0.15s ease;
+}
+
+.option-box:hover:not(:disabled) {
+  border-color: #0ea5e9;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #38bdf8;
+}
+
+.option-box:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #38bdf8;
+}
+
+.opt-letter {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+}
+
+.opt-value {
+  font-family: "JetBrains Mono", "Nunito", monospace;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  flex: 1;
+}
+
+.option-box.is-correct,
+.option-box.is-correct-hint {
+  border-color: #10b981;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  box-shadow: 0 4px 0 #059669;
+  color: #064e3b;
+}
+
+.option-box.is-correct .opt-letter,
+.option-box.is-correct-hint .opt-letter {
+  background: #10b981;
+}
+
+.option-box.is-wrong {
+  border-color: #ef4444;
+  background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+  box-shadow: 0 4px 0 #dc2626;
+  color: #7f1d1d;
+}
+
+.option-box.is-wrong .opt-letter {
+  background: #ef4444;
+}
+
+/* Açıklama & Sonraki Makine Bandı */
+.feedback-banner {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeInView 0.22s ease;
+}
+
+.feedback-banner.fb-good {
+  background: #ecfdf5;
+  border: 2.5px solid #10b981;
+  color: #065f46;
+}
+
+.feedback-banner.fb-bad {
+  background: #fef2f2;
+  border: 2.5px solid #ef4444;
+  color: #991b1b;
+}
+
+.feedback-banner.fb-shield {
+  background: #eff6ff;
+  border: 2.5px solid #3b82f6;
+  color: #1e40af;
+}
+
+.feedback-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.feedback-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+
+.feedback-explanation {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.btn-next-machine {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+
+.btn-next-machine:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* ==================== CANLI PODYUM & LİDERLİK TABLOSU ==================== */
+.podium-hero-banner {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.podium-hero-banner h2 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  margin-bottom: 6px;
+}
+
+.podium-hero-banner p {
+  margin: 0;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.personal-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-lg);
+}
+
+.personal-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.sum-stat {
+  background: #f1f5f9;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.sum-stat span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.sum-stat strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.earned-badges-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.earned-badge-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #f59e0b;
+  color: #78350f;
+}
+
+.earned-badge-card .eb-icon {
+  font-size: 1.55rem;
+}
+
+.earned-badge-card strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.earned-badge-card small {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.badge-empty-note {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* 3'lü Podyum Sahnesi */
+.podium-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 10px 8px;
+  margin-bottom: 18px;
+  min-height: 225px;
+}
+
+.podium-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 175px;
+  text-align: center;
+}
+
+.podium-slot.empty {
+  visibility: hidden;
+}
+
+.podium-name {
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-top: 4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.podium-branch {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+
+.podium-pedestal {
+  width: 100%;
+  border-radius: 16px 16px 6px 6px;
+  padding: 12px 8px;
+  color: #0f172a;
+  font-weight: 900;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.pod-first .podium-pedestal {
+  height: 118px;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  border: 3px solid #fef08a;
+}
+
+.pod-second .podium-pedestal {
+  height: 92px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  border: 3px solid #f8fafc;
+}
+
+.pod-third .podium-pedestal {
+  height: 76px;
+  background: linear-gradient(180deg, #fdba74 0%, #c2410c 100%);
+  border: 3px solid #fed7aa;
+  color: #ffffff;
+}
+
+.podium-medal {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.15rem;
+}
+
+.podium-score {
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+/* Liderlik Tablosu */
+.table-card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-lg);
+  overflow-x: auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.leaderboard-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.leaderboard-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.leaderboard-table tr.row-me {
+  background: #e0f2fe;
+}
+
+.rank-cell {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.name-cell {
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.score-cell {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.08rem;
+  color: #059669;
+}
+
+.me-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.branch-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 4px 2px 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.st-done { background: #d1fae5; color: #065f46; }
+.st-heat { background: #fee2e2; color: #991b1b; }
+.st-run { background: #e0f2fe; color: #075985; }
+
+.podium-actions-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.podium-actions-row .btn-primary-cta,
+.podium-actions-row .btn-secondary {
+  width: auto;
+  min-width: 210px;
+  margin-top: 0;
+}
+
+/* ==================== ÖĞRETMEN KONTROL PANELİ & PROJEKSİYON MODU ==================== */
+.teacher-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  padding: 14px 18px;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.teacher-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.select-input {
+  padding: 9px 13px;
+  border-radius: 11px;
+  border: 2px solid #38bdf8;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.btn-danger {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  filter: brightness(1.08);
+}
+
+.btn-proj {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.teacher-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.t-stat-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.t-stat-card span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.t-stat-card strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.6rem;
+  color: #0f172a;
+}
+
+.teacher-track-card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 2.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 22px;
+  padding: 16px 22px;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.teacher-live-track {
+  position: relative;
+  min-height: 150px;
+  margin: 14px 20px 6px;
+}
+
+.teacher-track-stations {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-bottom: 4px dashed rgba(251, 191, 36, 0.5);
+}
+
+.station-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+.station-tick span {
+  position: absolute;
+  bottom: -24px;
+  left: -8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+.teacher-racers-layer {
+  position: relative;
+  height: 130px;
+}
+
+.teacher-racer-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teacher-racer-tag {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid #38bdf8;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+.teacher-racer-tag small {
+  color: #fde047;
+}
+
+.empty-track-msg {
+  padding: 46px 16px;
+  text-align: center;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.cloud-setup-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.cloud-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.cloud-badge.cloud-live { background: #d1fae5; color: #065f46; }
+.cloud-badge.cloud-preview { background: #fef3c7; color: #92400e; }
+
+.inline-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inline-input-row .text-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.cloud-msg {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #059669;
+  min-height: 20px;
+  margin-top: 6px;
+}
+
+/* Akıllı Tahta Projeksiyon Modu */
+body.projection-mode .top-header,
+body.projection-mode .cloud-setup-card {
+  display: none;
+}
+
+body.projection-mode .app-main {
+  max-width: 100%;
+  padding: 14px 24px;
+}
+
+body.projection-mode .t-stat-card strong {
+  font-size: 2.1rem;
+}
+
+body.projection-mode .leaderboard-table {
+  font-size: 1.08rem;
+}
+
+/* ==================== PIN MODALI ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 15, 34, 0.74);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  z-index: 80;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: grid;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.modal-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.modal-card p {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.modal-actions .btn-primary-cta,
+.modal-actions .btn-secondary {
+  margin-top: 0;
+  padding: 11px 14px;
+  font-size: 0.98rem;
+}
+
+.empty-row, .muted-note, .muted-dash {
+  color: #64748b;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ==================== ANA SAYFA OKUL & ŞUBE LİDERLİK TABLOSU (İLK 10) ==================== */
+.school-lb-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-lg);
+  border: 3px solid rgba(255, 255, 255, 0.72);
+}
+
+.school-lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.school-lb-title {
+  font-size: 1.32rem;
+  color: #0f172a;
+}
+
+.school-lb-sub {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.live-sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.school-lb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.school-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.school-tab-btn:hover {
+  border-color: #38bdf8;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.school-tab-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.school-tab-btn.tab-all.active {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  border-color: #c2410c;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.34);
+}
+
+.tab-count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.school-tab-btn.active .tab-count-badge {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.school-lb-table-wrap {
+  overflow-x: auto;
+}
+
+.school-lb-table tr.top-rank-1 {
+  background: linear-gradient(90deg, rgba(254, 240, 138, 0.48), rgba(255, 255, 255, 0));
+}
+
+.school-lb-table tr.top-rank-2 {
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.55), rgba(255, 255, 255, 0));
+}
+
+.school-lb-table tr.top-rank-3 {
+  background: linear-gradient(90deg, rgba(254, 215, 170, 0.45), rgba(255, 255, 255, 0));
+}
+
+.medal-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+}
+
+/* ==================== MOBİL & TABLET DUYARLILIK ==================== */
+@media (max-width: 860px) {
+  .lobby-grid {
+    grid-template-columns: 1fr;
+  }
+  .teacher-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .personal-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .top-header {
+    padding: 8px 12px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+  .branch-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .branch-custom-toggle {
+    grid-column: span 3;
+  }
+  .rules-mini-strip {
+    grid-template-columns: 1fr;
+  }
+  .podium-stage {
+    gap: 8px;
+  }
+  .podium-slot {
+    width: 112px;
+  }
+  .game-hud-bar {
+    padding: 10px 12px;
+  }
+}
