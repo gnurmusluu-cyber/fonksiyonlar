@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fonksiyon Fabrikası: Sihirli Makineler Yarışı</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏭</text></svg>" />
+  <meta name="description" content="9. sınıf öğrencileri için fonksiyonları gerçek fabrika makineleri olarak görselleştiren çok oyunculu eğitsel web oyunu." />
+
+  <!-- Google Fonts (Çevrimdışında sistem fontlarına zarifçe düşer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/machine.css" />
+</head>
+<body>
+  <!-- Zafer Konfetisi Katmanı -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="brand-logo" aria-hidden="true">🏭</div>
+      <div>
+        <div class="brand-title">Fonksiyon Fabrikası</div>
+        <div class="brand-sub">Sihirli Makineler Yarışı • 9. Sınıf</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div id="global-cloud-pill" class="header-pill cloud-preview">
+        <span class="dot"></span> Bağlanıyor...
+      </div>
+      <button type="button" id="btn-open-teacher" class="btn-header">👩‍🏫 Öğretmen Paneli</button>
+      <button type="button" id="btn-toggle-sound" class="btn-header">🔊 Ses Açık</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ================= 1. GİRİŞ & AVATAR LOBİSİ ================= -->
+    <section id="view-lobby" class="app-view active">
+      <div class="lobby-hero">
+        <div class="lobby-badge">⚙️ 20 Sihirli Makine • Canlı Sınıf Yarışı • Üyelik Yok</div>
+        <h1>Fonksiyon Fabrikası'na Hoş Geldin!</h1>
+        <p>Girdi borusundan parametreyi at, dişlileri döndür, çıktı bandından doğru kapsülü yakala ve sınıfın Baş Mühendisi ol!</p>
+      </div>
+
+      <div class="lobby-grid">
+        <!-- Sol Kart: Giriş & Şube -->
+        <div class="card-panel">
+          <div class="card-title">
+            <span>🚀 Yarışçı Kartı</span>
+            <span style="font-size:0.82rem;color:#0284c7;font-weight:800;">9. Sınıf Modu</span>
+          </div>
+
+          <form id="lobby-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="input-nickname">Adın veya Takma Adın</label>
+              <input
+                type="text"
+                id="input-nickname"
+                class="text-input"
+                maxlength="18"
+                placeholder="Örn: Zeynep, RobotKerem..."
+                autocomplete="nickname"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Şubeni veya Oda Kodunu Seç</label>
+              <div id="branch-buttons" class="branch-grid"></div>
+            </div>
+
+            <div id="custom-room-wrap" class="form-group hidden">
+              <label class="form-label" for="input-custom-room">Özel Oda Kodu</label>
+              <input
+                type="text"
+                id="input-custom-room"
+                class="text-input"
+                maxlength="16"
+                placeholder="Örn: LAB-1 veya BILISIM9"
+              />
+            </div>
+
+            <div id="lobby-error" class="form-error" role="alert"></div>
+
+            <button type="submit" class="btn-primary-cta">
+              ⚙️ Fabrikaya Gir ve Yarışı Başlat!
+            </button>
+            <button type="button" id="btn-lobby-leaderboard" class="btn-secondary">
+              🏆 Şube Canlı Liderlik Tablosunu Gör
+            </button>
+          </form>
+
+          <div class="rules-mini-strip">
+            <div class="rule-chip">
+              <strong>🔋 3 Enerji Pili</strong>
+              Hata yaparsan kısa devre!
+            </div>
+            <div class="rule-chip">
+              <strong>🔥 x2 / x3 Kombo</strong>
+              Üst üste bil, Turbo'yu yak!
+            </div>
+            <div class="rule-chip">
+              <strong>🔬 2 Stratejik Joker</strong>
+              X-Ray (50:50) &amp; Kalkan
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Kart: Sevimli Fabrika Robotu Tasarımcısı -->
+        <div class="card-panel">
+          <div class="card-title">
+            <span>🤖 Fabrika Robotunu Tasarla</span>
+            <button type="button" id="btn-random-avatar" class="btn-random-small">🎲 Rastgele</button>
+          </div>
+
+          <div class="avatar-stage-box">
+            <div id="lobby-avatar-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Robot Rengi</label>
+            <div id="avatar-color-options" class="swatch-row"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Kask / Başlık</label>
+            <div id="avatar-helmet-options" class="parts-grid"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Gözlük / Ekran</label>
+            <div id="avatar-glasses-options" class="parts-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANA SAYFA: OKUL GENELİ & ŞUBELER İLK 10 LİDERLİK LİSTESİ -->
+      <div id="lobby-school-leaderboard" class="school-lb-card">
+        <div class="school-lb-header">
+          <div>
+            <h2 class="school-lb-title">🏆 Okul &amp; Şube Liderlik Tablosu (İlk 10)</h2>
+            <p class="school-lb-sub" id="school-lb-subtitle">Tüm sınıflardan en yüksek puanlı ilk 10 öğrenci canlı olarak listelenir.</p>
+          </div>
+          <span class="live-sync-chip">● Canlı Güncelleniyor</span>
+        </div>
+
+        <div id="school-lb-tabs" class="school-lb-tabs" role="tablist" aria-label="Sınıf Liderlik Sekmeleri"></div>
+
+        <div class="school-lb-table-wrap">
+          <table class="leaderboard-table school-lb-table">
+            <thead>
+              <tr>
+                <th>Sıra</th>
+                <th>Robot</th>
+                <th>Takma Ad</th>
+                <th>Şube</th>
+                <th>Puan</th>
+                <th>Süre</th>
+                <th>Durum</th>
+                <th>Rozetler</th>
+              </tr>
+            </thead>
+            <tbody id="school-lb-body">
+              <tr><td colspan="8" class="empty-row">Liderlik listesi yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. AKTİF OYUN SAHNESİ ================= -->
+    <section id="view-game" class="app-view">
+      <!-- Canlı Sınıf Üretim Yarışı Çubuğu -->
+      <div class="race-bar-card">
+        <div id="race-overtake-toast" class="race-overtake-toast" aria-live="polite"></div>
+        <div class="race-bar-top">
+          <span class="race-bar-title">🏁 Canlı Üretim Yarışı Bandı (0 → 20 Makine)</span>
+          <div class="race-badges-right">
+            <span id="hud-room-badge" class="hud-pill-dark">Şube: 9-A</span>
+            <span id="hud-live-rank" class="hud-pill-dark hud-pill-rank">#1 / 1</span>
+          </div>
+        </div>
+        <div id="live-race-track" class="live-race-track"></div>
+      </div>
+
+      <!-- HUD: Tur, Puan, Enerji Pilleri, Kombo, Hız Bonusu, 2 Joker -->
+      <div class="game-hud-bar">
+        <div class="hud-group">
+          <div class="hud-metric">
+            <span>Makine</span>
+            <strong id="hud-round">1 / 20</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Puan</span>
+            <strong id="hud-score">0</strong>
+          </div>
+          <div class="batteries-wrap" id="hud-batteries" aria-label="Enerji Pilleri"></div>
+          <span id="hud-combo" class="combo-pill combo-x1">x1 (0 seri)</span>
+        </div>
+
+        <div class="hud-group">
+          <div class="speed-meter-wrap">
+            <div class="speed-meter-head">
+              <span>⚡ Hız Bonusu</span>
+              <span id="speed-bonus-label">+50 Hız</span>
+            </div>
+            <div class="speed-meter-bar">
+              <div id="speed-bonus-fill" class="speed-meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="jokers-group">
+            <button type="button" id="btn-joker-xray" class="joker-btn" title="Yanlış kutulardan 2 tanesini eler (Oyun başına 1 kez)">
+              🔬 X-Ray (50:50)
+            </button>
+            <button type="button" id="btn-joker-shield" class="joker-btn" title="Bir sonraki yanlış seçimde pil kaybını önler (Oyun başına 1 kez)">
+              🛡️ Sigorta Kalkanı
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MERKEZ: Şeffaf Camlı Fonksiyon Makinesi Animasyon Sahnesi -->
+      <div id="machine-mount"></div>
+
+      <!-- SORU & 4 ÜRETİM ÇIKTI KUTUSU -->
+      <div class="question-dock">
+        <div class="question-head-row">
+          <span id="question-category-pill" class="category-pill">Matematik</span>
+          <p id="question-prompt-text" class="question-prompt-text">Makine çalışıyor...</p>
+        </div>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <!-- Eğitsel Açıklama ve Sonraki Makine Bandı -->
+        <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite">
+          <div class="feedback-copy">
+            <div id="feedback-title" class="feedback-title"></div>
+            <div id="feedback-explanation" class="feedback-explanation"></div>
+          </div>
+          <button type="button" id="btn-next-machine" class="btn-next-machine">Sonraki Makine →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. CANLI PODYUM & LİDERLİK TABLOSU ================= -->
+    <section id="view-podium" class="app-view">
+      <div class="podium-hero-banner">
+        <h2 id="podium-hero-title">🎉 TEBRİKLER!</h2>
+        <p id="podium-hero-sub">Canlı sınıf sıralaması anlık güncelleniyor...</p>
+      </div>
+
+      <!-- Öğrenci Özet Kartı & Kazanılan Rozetler -->
+      <div id="podium-personal-card" class="personal-summary-card">
+        <div id="podium-my-avatar"></div>
+        <div id="podium-my-stats" class="personal-stats-grid"></div>
+        <div id="podium-my-badges" class="earned-badges-row"></div>
+      </div>
+
+      <!-- İlk 3 Canlı Podyum -->
+      <div id="student-podium-stage" class="podium-stage"></div>
+
+      <!-- Detaylı Sınıf Tablosu -->
+      <div class="table-card">
+        <div class="card-title">
+          <span>🏆 Canlı Sınıf Liderlik Tablosu</span>
+          <span style="font-size:0.82rem;color:#059669;font-weight:800;">● Anlık Senkronize</span>
+        </div>
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Robot</th>
+              <th>Takma Ad</th>
+              <th>Şube</th>
+              <th>Puan</th>
+              <th>Süre</th>
+              <th>Kazanılan Rozetler</th>
+            </tr>
+          </thead>
+          <tbody id="student-leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <div class="podium-actions-row">
+        <button type="button" id="btn-play-again" class="btn-primary-cta">🔄 Yeni 20 Makineyle Tekrar Yarış</button>
+        <button type="button" id="btn-podium-lobby" class="btn-secondary">🏠 Lobiye Dön</button>
+      </div>
+    </section>
+
+    <!-- ================= 4. ÖĞRETMEN KONTROL PANELİ (PIN: 1234) ================= -->
+    <section id="view-teacher" class="app-view">
+      <div class="teacher-toolbar">
+        <div>
+          <h2 style="font-size:1.35rem;">👩‍🏫 Öğretmen Kontrol Paneli</h2>
+          <div style="font-size:0.82rem;color:#93c5fd;font-weight:700;">Canlı fabrika üretim bandı ve sınıf yarışı takibi</div>
+        </div>
+
+        <div class="teacher-toolbar-actions">
+          <select id="teacher-room-filter" class="select-input" aria-label="Şube Filtresi">
+            <option value="ALL">🏫 Tüm Şubeler</option>
+            <option value="9-A">9-A</option>
+            <option value="9-B">9-B</option>
+            <option value="9-C">9-C</option>
+            <option value="9-D">9-D</option>
+            <option value="9-E">9-E</option>
+            <option value="9-F">9-F</option>
+          </select>
+          <button type="button" id="btn-projection-toggle" class="btn-proj">📽️ Akıllı Tahta Projeksiyon Modu</button>
+          <button type="button" id="btn-teacher-demo" class="btn-header" title="Tahtada test için örnek öğrenci ekle">🧪 Demo Öğrenci</button>
+          <button type="button" id="btn-teacher-reset" class="btn-danger">🗑️ Sıfırla</button>
+          <button type="button" id="btn-teacher-back" class="btn-header">← Çıkış</button>
+        </div>
+      </div>
+
+      <!-- Canlı Sınıf İstatistikleri -->
+      <div class="teacher-stats-grid">
+        <div class="t-stat-card"><span>Toplam Öğrenci</span><strong id="t-stat-total">0</strong></div>
+        <div class="t-stat-card"><span>Şu An Yarışan</span><strong id="t-stat-playing">0</strong></div>
+        <div class="t-stat-card"><span>20'yi Tamamlayan</span><strong id="t-stat-finished">0</strong></div>
+        <div class="t-stat-card"><span>Sınıf Ort. Puan</span><strong id="t-stat-avg">0</strong></div>
+        <div class="t-stat-card"><span>Üretilen Kapsül</span><strong id="t-stat-capsules">0</strong></div>
+      </div>
+
+      <!-- Akıllı Tahta Canlı Yarış Pisti -->
+      <div class="teacher-track-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:1.15rem;color:#fde047;">🏭 Canlı Fabrika Üretim Bandı (İstasyon 0 → 20)</h3>
+          <span style="font-size:0.82rem;color:#7dd3fc;font-weight:800;">Öğrenciler soruları çözdükçe robotları anlık ilerler</span>
+        </div>
+        <div id="teacher-live-track" class="teacher-live-track"></div>
+      </div>
+
+      <!-- Canlı Podyum (İlk 3) -->
+      <div id="teacher-podium" class="podium-stage"></div>
+
+      <!-- Detaylı Sınıf Liderlik Tablosu -->
+      <div class="table-card">
+        <div class="card-title">
+          <span>📊 Detaylı Sınıf Sıralaması ve Rozetler</span>
+        </div>
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Robot</th>
+              <th>Takma Ad</th>
+              <th>Şube</th>
+              <th>Puan</th>
+              <th>Süre</th>
+              <th>Durum</th>
+              <th>Rozetler</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Bulut (Firebase) Kurulum & Paylaşım Linki -->
+      <div class="cloud-setup-card">
+        <div class="card-title">
+          <span>☁️ Bulut Veritabanı (Firebase Realtime Database) &amp; Sınıf Paylaşımı</span>
+        </div>
+        <div id="teacher-cloud-status" class="cloud-badge cloud-preview">Kontrol ediliyor...</div>
+
+        <div class="form-group">
+          <label class="form-label" for="teacher-firebase-url">Firebase Realtime Database URL'si</label>
+          <div class="inline-input-row">
+            <input
+              type="url"
+              id="teacher-firebase-url"
+              class="text-input"
+              placeholder="https://proje-adiniz-default-rtdb.europe-west1.firebasedatabase.app"
+            />
+            <button type="button" id="btn-save-firebase-url" class="btn-primary-cta" style="width:auto;padding:10px 20px;font-size:0.95rem;">
+              ☁️ Bağlan ve Kaydet
+            </button>
+          </div>
+          <div id="teacher-cloud-msg" class="cloud-msg"></div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="teacher-share-link">Öğrencilerle Paylaşılacak Otomatik Bağlantı Linki</label>
+          <div class="inline-input-row">
+            <input type="text" id="teacher-share-link" class="text-input" readonly />
+            <button type="button" id="btn-copy-share-link" class="btn-secondary" style="width:auto;margin-top:0;">
+              📋 Linki Kopyala
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ÖĞRETMEN PIN MODALI ================= -->
+  <div id="teacher-pin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card">
+      <div style="font-size:2.4rem;margin-bottom:6px;">🔐</div>
+      <h3 id="pin-modal-title">Öğretmen Kontrol Paneli</h3>
+      <p>Akıllı tahta projeksiyon modu ve sınıf yönetimi için öğretmen PIN kodunu girin.</p>
+      <input
+        type="password"
+        id="teacher-pin-input"
+        class="text-input"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="PIN (Örn: 1234)"
+        style="text-align:center;letter-spacing:4px;font-size:1.25rem;"
+      />
+      <div id="teacher-pin-error" class="form-error" style="margin-top:8px;"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-teacher-pin-cancel" class="btn-secondary">İptal</button>
+        <button type="button" id="btn-teacher-pin-submit" class="btn-primary-cta">Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Realtime Database SDK (v10 Compat CDN — sıfır derleme ile her ortamda çalışır) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <!-- Uygulama Modülleri -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/cloud-db.js"></script>
+  <script src="js/machine-anim.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
